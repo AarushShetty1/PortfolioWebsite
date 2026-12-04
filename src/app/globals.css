@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Change the palette here and every component follows.
+ * --accent is the one accent color used across the site.
+ */
+@theme {
+  --color-bg: #0a0b0d;
+  --color-surface: #111317;
+  --color-line: #23262d;
+  --color-fg: #ecebe6;
+  --color-muted: #a3a6ad;
+  --color-dim: #7f838c;
+  --color-accent: #f0b35a;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Leave room for the fixed nav when jumping to a section. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Small monospace metadata text: dates, tags, labels. */
+  .meta {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.14em] text-dim;
+  }
+
+  .tag {
+    @apply font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted border border-line rounded-full px-2.5 py-1;
+  }
+}
+
+/*
+ * Fade-in on scroll. Elements start hidden only when JS is running
+ * (the `js` class is set in layout.tsx), so content is always visible
+ * without JavaScript.
+ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms var(--ease-out-soft),
+    transform 900ms var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 300ms linear;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
