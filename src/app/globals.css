@@ -403,7 +403,7 @@ html.csopen,html.csopen body{overflow:hidden}
 .pj{position:relative}
 .pj .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
 .track{display:flex;gap:3vw;padding:0 5vw;will-change:transform;align-items:stretch}
-.pj .intro{flex:0 0 34vw;display:flex;flex-direction:column;justify-content:center}
+.pj .intro{flex:0 0 auto;min-width:34vw;padding-right:2vw;display:flex;flex-direction:column;justify-content:center}
 .pj .intro h2{font-family:var(--font-display);font-variation-settings:'wdth' 125;font-weight:900;font-size:clamp(42px,7.8vw,120px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
 .pj .intro p{margin-top:24px;max-width:340px;color:var(--color-ink-2)}
 .pc{flex:0 0 min(38vw,560px);background:var(--color-card);border:1px solid var(--color-ink);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d}
