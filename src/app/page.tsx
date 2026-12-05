@@ -9,7 +9,6 @@ import { Eagle } from "@/components/home/Eagle";
 import { Experience } from "@/components/home/Experience";
 import { Extras } from "@/components/home/Extras";
 import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
 import { Projects } from "@/components/home/Projects";
 import { Research } from "@/components/home/Research";
 import { SiteRuntime } from "@/components/SiteRuntime";
@@ -121,7 +120,6 @@ export default function Home() {
       <HeroDetail />
       <main id="top">
         <Hero />
-        <Marquee />
         <Bio />
         <Research />
         <Eagle />

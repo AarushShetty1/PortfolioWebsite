@@ -165,11 +165,6 @@ main{position:relative;z-index:5}
 .scrollcue i{width:1px;height:46px;background:linear-gradient(var(--color-ink),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* marquee */
-.mq{position:relative;overflow:hidden;border-block:1px solid var(--color-line);padding:18px 0;background:color-mix(in srgb,var(--color-bg) 65%,transparent);backdrop-filter:blur(8px)}
-.mq div{white-space:nowrap;font-family:var(--font-display);font-variation-settings:'wdth' 125;font-weight:850;font-size:clamp(40px,7vw,110px);line-height:1;letter-spacing:-.04em;text-transform:uppercase;will-change:transform}
-.mq em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--color-ink)}
-.mq b{color:var(--color-accent);font-weight:400}
 
 /* sections */
 section.s{position:relative;padding:18vh max(5vw,20px) 14vh}
@@ -335,7 +330,7 @@ html.csopen,html.csopen body{overflow:hidden}
 .badge p{margin-top:22px}
 
 /* research */
-.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:7vh 0;border-top:1px solid var(--color-ink)}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:7vh 0}
 .rs + .rs{border-top:1px solid var(--color-line)}
 .rs .k{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .rs .k .tag{border:1px solid var(--color-ink);border-radius:999px;padding:4px 10px}

@@ -87,7 +87,6 @@ function run(bag: Bag, cfg: RuntimeConfig) {
   const endEl = $("#contact");
   const stage = $("#stage");
   const figl = $("#figl");
-  const mq = $("#mq");
   const dpv = $("#dpv");
   const dp = $("#dp");
   const sect = $("#sect");
@@ -107,7 +106,6 @@ function run(bag: Bag, cfg: RuntimeConfig) {
   let goDone = RM;
   let lastY = scrollY;
   let vel = 0;
-  let mqx = 0;
   let frameN = 0;
   let lastAscii = 0;
   let px = -300;
@@ -166,7 +164,6 @@ function run(bag: Bag, cfg: RuntimeConfig) {
     const reelTotal = wide ? pj.offsetHeight - vh : 0;
     const reelMax = wide ? track.scrollWidth - vw : 0;
     const cardRects = wide ? cards.map((c) => c.getBoundingClientRect()) : [];
-    const mqWidth = mq.scrollWidth / 5;
     const docMax = document.documentElement.scrollHeight - vh;
 
     vel += (y - lastY - vel) * 0.1;
@@ -216,12 +213,7 @@ function run(bag: Bag, cfg: RuntimeConfig) {
       });
     }
 
-    // marquee, depth gauge, nav, cursor
-    if (!RM) {
-      mqx -= 0.6 + Math.abs(vel) * 0.25;
-      if (mqx < -mqWidth) mqx += mqWidth;
-      mq.style.transform = `translateX(${mqx}px)`;
-    }
+    // depth gauge, nav, cursor
     const depth = docMax > 0 ? y / docMax : 0;
     dpv.textContent = `${String(Math.round(depth * 1200)).padStart(4, "0")} ${cfg.text.depthUnit}`;
     dp.style.top = `${(depth * 100).toFixed(2)}%`;

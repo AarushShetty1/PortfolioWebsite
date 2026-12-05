@@ -293,13 +293,6 @@ export const site = {
     ],
   },
 
-  /** The band that scrolls sideways under the hero. `outline` words are drawn as an outline. */
-  marquee: [
-    { text: "Aarush Shetty" },
-    { text: "Research", outline: true },
-    { text: "Projects" },
-  ],
-
   // ── Bio ───────────────────────────────────────────────────────────────────
   bio: {
     heading: "Bio",
