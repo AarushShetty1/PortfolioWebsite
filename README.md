@@ -32,7 +32,7 @@ Add `?tod=dawn`, `?tod=day`, `?tod=dusk` or `?tod=night` to the URL to preview t
 Open it, change the text, save. The dev server updates the page right away.
 
 - **Add a project:** add an entry to `projects.items` for the card, and a matching entry (same `slug`) to `caseStudies` for its case study. The case study opens over the home page and also gets its own page at `/projects/<slug>`, which is what search results and shared links open.
-- **Experience:** each entry in `experience.items` becomes a tab. The `stats` numbers count up when they scroll into view.
+- **Experience:** each entry in `experience.items` becomes a tab. The `stats` numbers count up when they scroll into view. The longer write-up for each role is in `experienceStudies` (same `slug`); it opens from the tab's "The full story" button and has its own page at `/experience/<slug>`.
 - **The paper:** title, authors, DOI and the citation text (APA and BibTeX) are in `paper` and `research.paper.cite`.
 - **Model lab (Fig. R1):** the dose-group starting values in `research.lab.presets` are illustrative for now. Swap in the group-average fits from the paper, then change `research.lab.disclaimer`.
 - **Reorder or rename sections:** edit the `sections` list at the top of the file. The numbers (01, 02, …) in the nav and the headings follow that order.
@@ -105,6 +105,7 @@ src/
 │   ├── layout.tsx              # fonts, SEO metadata, analytics, time-of-day script
 │   ├── page.tsx                # home page: sections + structured data for Google
 │   ├── projects/[slug]/        # case-study pages
+│   ├── experience/[slug]/      # longer write-ups for each role
 │   ├── not-found.tsx           # 404 page
 │   ├── globals.css             # design tokens + all the page's styles
 │   ├── icon.svg                # favicon

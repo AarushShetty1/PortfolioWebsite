@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Fragment } from "react";
 
+import { studyHref } from "@/components/CaseStudy";
 import { SectionHeading } from "@/components/SectionHeading";
 import { site } from "@/content/site";
 import { sequenceGrid } from "@/lib/figures";
@@ -76,6 +78,9 @@ export function Research() {
                 {l.label}
               </a>
             ))}
+            <Link className="btn" href={studyHref({ section: "projects", slug: paper.caseStudy.slug })} data-case={paper.caseStudy.slug}>
+              {paper.caseStudy.label}
+            </Link>
             <button type="button" className="btn" id="citeb" aria-expanded="false" aria-controls="cite">
               {cite.button}
             </button>

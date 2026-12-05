@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { type CaseBlock, type CaseStudy, site } from "@/content/site";
+import { type CaseBlock, type CaseStudy, site, type StudySection } from "@/content/site";
 import { pad } from "@/lib/format";
 
 function Block({ block }: { block: CaseBlock }) {
@@ -46,12 +46,13 @@ function Block({ block }: { block: CaseBlock }) {
   }
 }
 
-/** A case study. Rendered inside the home page's overlay and on /projects/[slug]. */
+/** A long write-up (project case study or role). Rendered inside the home page's overlay and on its own page. */
 export function CaseStudyArticle({ study, next, hidden }: { study: CaseStudy; next: CaseStudy; hidden?: boolean }) {
+  const labels = site.caseStudy[study.section];
   return (
-    <article className="csa" data-slug={study.slug} hidden={hidden}>
+    <article className="csa" data-slug={study.slug} data-path={studyHref(study)} data-back={labels.back} hidden={hidden}>
       <header className="csh">
-        <p className="m csk">{`${study.code} · ${site.caseStudy.kicker}`}</p>
+        <p className="m csk">{`${study.code} · ${labels.kicker}`}</p>
         <h1 className="csT" id={`cs-${study.slug}`}>
           {study.title}
         </h1>
@@ -64,13 +65,15 @@ export function CaseStudyArticle({ study, next, hidden }: { study: CaseStudy; ne
             </div>
           ))}
         </dl>
-        <div className="lk">
-          {study.links.map((l) => (
-            <a key={l.href} className={l.primary ? "btn f" : "btn"} href={l.href}>
-              {l.label}
-            </a>
-          ))}
-        </div>
+        {study.links.length ? (
+          <div className="lk">
+            {study.links.map((l) => (
+              <a key={l.href} className={l.primary ? "btn f" : "btn"} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
       </header>
       {study.sections.map((s, i) => (
         <section key={s.heading} className="css">
@@ -80,17 +83,27 @@ export function CaseStudyArticle({ study, next, hidden }: { study: CaseStudy; ne
           ))}
         </section>
       ))}
-      <Link className="csn" href={`/projects/${next.slug}`} data-case={next.slug}>
-        <span className="m">{site.caseStudy.next}</span>
+      <Link className="csn" href={studyHref(next)} data-case={next.slug}>
+        <span className="m">{labels.next}</span>
         <b>{`${next.title} →`}</b>
       </Link>
     </article>
   );
 }
 
-/** Previous/next neighbors wrap around, so every case study links to another. */
-export function caseStudyAt(slug: string) {
-  const list = site.caseStudies;
+const studies: Record<StudySection, CaseStudy[]> = {
+  projects: site.caseStudies,
+  experience: site.experienceStudies,
+};
+
+/** Every write-up on the site, projects first. */
+export const allStudies = [...studies.projects, ...studies.experience];
+
+export const studyHref = (study: Pick<CaseStudy, "section" | "slug">) => `/${study.section}/${study.slug}`;
+
+/** "Next" stays within the same section and wraps around. */
+export function caseStudyAt(section: StudySection, slug: string) {
+  const list = studies[section];
   const i = list.findIndex((c) => c.slug === slug);
   if (i < 0) return null;
   return { study: list[i], next: list[(i + 1) % list.length] };

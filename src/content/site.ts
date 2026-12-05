@@ -46,7 +46,11 @@ export type CaseBlock =
   | { kind: "steps"; items: { step: string; title: string; body: string }[] }
   | { kind: "cards"; items: { title: string; body: string }[] };
 
+export type StudySection = "projects" | "experience";
+
 export type CaseStudy = {
+  /** Where it lives: projects open at /projects/<slug>, roles at /experience/<slug>. */
+  section: StudySection;
   slug: string;
   /** Short code shown on the card and the case-study bar, e.g. "P.01". */
   code: string;
@@ -60,6 +64,7 @@ export type CaseStudy = {
 
 const caseStudies: CaseStudy[] = [
   {
+    section: "projects",
     slug: "viral-dynamics",
     code: "P.01",
     title: "Viral dynamics pipeline",
@@ -151,6 +156,7 @@ const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    section: "projects",
     slug: "this-site",
     code: "P.02",
     title: "This site",
@@ -185,6 +191,161 @@ const caseStudies: CaseStudy[] = [
           {
             kind: "text",
             text: "Reduced-motion settings turn the animation off. Everything works from the keyboard. The 3D scenes stop rendering when they are off screen, so the page stays light on battery.",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+// ── Experience write-ups: the longer version of each role ───────────────────
+
+const experienceStudies: CaseStudy[] = [
+  {
+    section: "experience",
+    slug: "eldertech",
+    code: "E.01",
+    title: "ElderTech",
+    lede: "A student-run nonprofit I co-founded in Southlake. High schoolers go to senior centers and churches and help residents with their phones, tablets and computers. The goal is patient, in-person help, one question at a time.",
+    meta: [
+      { label: "Role", value: "Co-founder & CTO" },
+      { label: "Where", value: "Southlake, TX · 6 chapters" },
+      { label: "My work", value: "Website · volunteer training" },
+      { label: "Reach", value: "550+ seniors a month" },
+    ],
+    links: [{ label: "eldertech.net ↗", href: "https://eldertech.net", primary: true }],
+    sections: [
+      {
+        heading: "What a visit looks like",
+        blocks: [
+          {
+            kind: "text",
+            text: "Most of what we fix is small, but it matters a lot to whoever is stuck on it. A volunteer sits down with one senior and works on whatever they bring: Wi-Fi that won't connect, a locked doctor's portal, photos they want to send to family.",
+          },
+          {
+            kind: "text",
+            text: "We also give short group talks on things like spotting scam texts or joining a video call, and we leave behind plain-language, step-by-step guides residents can use after we go home.",
+          },
+        ],
+      },
+      {
+        heading: "The website",
+        blocks: [
+          {
+            kind: "text",
+            text: "I coded the website, and it handles a lot of the organizing. I also recruit, train and lead our volunteers.",
+          },
+          {
+            kind: "cards",
+            items: [
+              { title: "Visit requests", body: "Senior centers ask for visits through a form built into the site." },
+              { title: "Volunteer sign-ups", body: "Students sign up for visits the same way, so no one tracks it by hand." },
+              { title: "Chapter map", body: "Students in other towns can find the chapter closest to them." },
+              { title: "Start a chapter", body: "A guide for anyone who wants to bring ElderTech to their own town." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "How a chapter runs",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              { step: "01", title: "A site reaches out", body: "A senior center or church contacts us through the website." },
+              { step: "02", title: "The closest chapter plans", body: "That chapter sets up a visit schedule with the site's staff." },
+              { step: "03", title: "One-on-one help", body: "Each volunteer sits with one senior and works on whatever they brought." },
+              { step: "04", title: "The visits repeat", body: "Residents come back with new questions and build on what they already learned." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Where it stands",
+        blocks: [
+          {
+            kind: "figures",
+            items: [
+              { value: "6", label: "Chapters in five states" },
+              { value: "~60", label: "Student volunteers" },
+              { value: "550+", label: "Seniors a month" },
+              { value: "25+", label: "Partner sites" },
+            ],
+          },
+          {
+            kind: "text",
+            text: "Because the visits keep happening at the same places, residents get to know the volunteers and keep learning from one visit to the next. That setup is what let ElderTech grow past Southlake.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    section: "experience",
+    slug: "adcomp",
+    code: "E.02",
+    title: "AdComp Systems",
+    lede: "A paid software engineering internship at a company that has built software for city governments since 1989. I automated the slowest step in its sales process: finding the right person to contact at each city.",
+    meta: [
+      { label: "Role", value: "Software Engineering Intern (paid)" },
+      { label: "Where", value: "AdComp Systems · Lewisville, TX" },
+      { label: "Stack", value: "Python · FastAPI · Playwright · ML" },
+      { label: "Scale", value: "2,000+ city websites" },
+    ],
+    links: [],
+    sections: [
+      {
+        heading: "The company",
+        blocks: [
+          {
+            kind: "text",
+            text: "AdComp is headquartered in Lewisville, Texas. Its products include 24/7 outdoor payment kiosks for utilities, courts and taxes, web and mobile bill pay, and GovOnTrack, a cloud ERP that covers utility billing, payroll, court management and permits.",
+          },
+        ],
+      },
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            kind: "text",
+            text: "Selling to cities is slow, and finding the right contact was the slowest step. Someone had to click through each city's website, find the right person in the finance department, and copy their info into a spreadsheet, one city at a time.",
+          },
+        ],
+      },
+      {
+        heading: "What I built",
+        blocks: [
+          {
+            kind: "text",
+            text: "I automated that step with a FastAPI app that runs the whole search, from the list of cities to a sheet the sales team can work from.",
+          },
+          {
+            kind: "steps",
+            items: [
+              { step: "01", title: "City list", body: "The app reads its cities from a CSV, so adding a new region just means adding rows." },
+              { step: "02", title: "Crawl", body: "Playwright opens each municipal website and pulls the staff contacts it finds." },
+              { step: "03", title: "Classify", body: "An ML classifier picks out the contacts that matter for a sale." },
+              { step: "04", title: "Clean", body: "Every contact is put into one standard format." },
+              { step: "05", title: "Deliver", body: "The results go to Google Sheets, where the sales team works from them." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Results",
+        blocks: [
+          {
+            kind: "figures",
+            items: [
+              { value: "2,000+", label: "City websites crawled" },
+              { value: "~9,000", label: "Government contacts" },
+              { value: "~70%", label: "Less prospecting time" },
+              { value: "40+", label: "Sales demos booked" },
+            ],
+          },
+          {
+            kind: "text",
+            text: "Across more than 2,000 city websites, the pipeline found about 9,000 government contacts. It cut prospecting time by about 70%, and its leads helped book over 40 sales demos.",
           },
         ],
       },
@@ -331,6 +492,8 @@ export const site = {
         { label: "Read the paper ↗", href: paper.url },
         { label: "Code ↗", href: paper.code },
       ],
+      /** Opens the project's case study over the page. */
+      caseStudy: { label: "Case study →", slug: "viral-dynamics" },
       cite: {
         button: "Cite ❞",
         formatLabel: "Citation format",
@@ -433,11 +596,12 @@ export const site = {
   },
 
   caseStudies,
+  experienceStudies,
+  /** Labels for the long write-ups, by the section they belong to. */
   caseStudy: {
-    kicker: "Case study",
-    back: "← Back to projects",
-    next: "Next case study",
-  },
+    projects: { kicker: "Case study", back: "← Back to projects", next: "Next case study" },
+    experience: { kicker: "In depth", back: "← Back to experience", next: "Next role" },
+  } satisfies Record<StudySection, { kicker: string; back: string; next: string }>,
 
   // ── Experience ────────────────────────────────────────────────────────────
   experience: {
@@ -445,16 +609,19 @@ export const site = {
     more: "More soon",
     previous: "Previous",
     next: "Next",
+    /** Opens the role's longer write-up at /experience/<slug>. */
+    readMore: "The full story →",
     items: [
       {
         code: "E.01",
         org: "ElderTech",
+        slug: "eldertech",
         kind: "Nonprofit",
         role: "Co-founder & CTO",
         link: { label: "eldertech.net ↗", href: "https://eldertech.net" } as Link | undefined,
         paragraphs: [
-          "ElderTech gives seniors free one-on-one help with their phones, tablets and computers. I co-founded it, built the website, and helped grow it to six chapters.",
-          "We now help 550+ seniors a month at 25+ senior centers. I recruit, train and lead a team of about 60 student volunteers.",
+          "High school volunteers visit senior centers and churches and sit down with residents to fix whatever tech problem they bring, from Wi-Fi to doctor's portals to video calls with family.",
+          "I wrote the site that handles visit requests and volunteer sign-ups, and I train the students who show up. We're in five states now.",
         ],
         stats: [
           { value: 550, suffix: "+", label: "Seniors a month" },
@@ -466,12 +633,13 @@ export const site = {
       {
         code: "E.02",
         org: "AdComp Systems",
-        kind: "Internship",
+        slug: "adcomp",
+        kind: "Paid internship",
         role: "Software Engineering Intern",
         link: undefined as Link | undefined,
         paragraphs: [
-          "AdComp builds payment management systems for city governments. Before I joined, finding the right finance contact at each city was slow, manual work.",
-          "I built a Python and Playwright pipeline that crawls municipal websites, uses an ML classifier to find government contacts, and cleans the results into a shared Google Sheet. It pulled about 9,000 contacts from 2,000+ city sites, cut prospecting time by 70%, and helped book 40+ sales demos.",
+          "AdComp makes payment kiosks, online bill pay and a cloud ERP for city governments. Its sales team used to look up each city's finance staff by hand.",
+          "I replaced that lookup with a FastAPI service: Playwright crawls each city's website, an ML classifier keeps the people worth calling, and clean leads land in the team's Google Sheet.",
         ],
         stats: [
           { value: 9000, prefix: "~", label: "Contacts found" },

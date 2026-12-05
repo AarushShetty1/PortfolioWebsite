@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { studyHref } from "@/components/CaseStudy";
 import { SectionHeading } from "@/components/SectionHeading";
 import { site, type Stat } from "@/content/site";
 import { pad } from "@/lib/format";
@@ -35,11 +38,16 @@ export function Experience() {
                   <h3>{x.org}</h3>
                   <p className="role m">{x.role}</p>
                 </div>
-                {x.link ? (
-                  <a className="btn" href={x.link.href}>
-                    {x.link.label}
-                  </a>
-                ) : null}
+                <div className="xa">
+                  <Link className="btn f" href={studyHref({ section: "experience", slug: x.slug })} data-case={x.slug}>
+                    {experience.readMore}
+                  </Link>
+                  {x.link ? (
+                    <a className="btn" href={x.link.href}>
+                      {x.link.label}
+                    </a>
+                  ) : null}
+                </div>
               </div>
               {x.paragraphs.map((p) => (
                 <p key={p} className="d">

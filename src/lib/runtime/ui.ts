@@ -218,7 +218,8 @@ export function initCite(bag: Bag, cfg: RuntimeConfig) {
 }
 
 /**
- * Case studies open over the page at their real URL (/projects/<slug>), so
+ * Write-ups open over the page at their real URL (/projects/<slug> or
+ * /experience/<slug>), so
  * Back closes them and a shared link opens the standalone page. Without
  * JavaScript, or with a modifier key held, the links are plain page links.
  */
@@ -233,23 +234,26 @@ export function initCaseStudies(bag: Bag, cfg: RuntimeConfig, RM: boolean) {
   let open: string | null = null;
   let hideTimer = 0;
 
-  const slugOf = (path: string) => path.match(/^\/projects\/([\w-]+)\/?$/)?.[1] ?? null;
-  const known = (slug: string) => articles.some((a) => a.dataset.slug === slug);
+  const back0 = closeBtn.textContent;
+  const articleAt = (path: string) => {
+    const p = path.replace(/\/+$/, "");
+    return articles.find((a) => a.dataset.path === p) ?? null;
+  };
 
-  function show(slug: string) {
-    const article = articles.find((a) => a.dataset.slug === slug);
-    if (!article) return hide();
+  function show(article: HTMLElement) {
+    const path = article.dataset.path ?? "";
     if (!open) lastFocus = document.activeElement as HTMLElement | null;
     bag.clear(hideTimer);
     articles.forEach((a) => (a.hidden = a !== article));
     num.textContent = article.querySelector(".csk")?.textContent ?? "";
+    closeBtn.textContent = article.dataset.back ?? back0;
     const heading = article.querySelector("h1");
     if (heading?.id) cs.setAttribute("aria-labelledby", heading.id);
     cs.hidden = false;
     root.classList.add("csopen");
     cs.scrollTop = 0;
     bag.frame(() => bag.frame(() => cs.classList.add("on")));
-    open = slug;
+    open = path;
     document.title = `${heading?.textContent ?? ""} — ${cfg.name}`;
     closeBtn.focus({ preventScroll: true });
   }
@@ -270,8 +274,8 @@ export function initCaseStudies(bag: Bag, cfg: RuntimeConfig, RM: boolean) {
   }
 
   const route = () => {
-    const slug = slugOf(location.pathname);
-    if (slug && known(slug)) show(slug);
+    const article = articleAt(location.pathname);
+    if (article) show(article);
     else hide();
   };
 
@@ -286,10 +290,9 @@ export function initCaseStudies(bag: Bag, cfg: RuntimeConfig, RM: boolean) {
   document.querySelectorAll<HTMLAnchorElement>("a[data-case]").forEach((a) =>
     bag.on(a, "click", (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const slug = a.dataset.case;
-      if (!slug || !known(slug)) return;
+      const href = a.getAttribute("href");
+      if (!href || !articleAt(href)) return;
       e.preventDefault();
-      const href = a.getAttribute("href") ?? `/projects/${slug}`;
       if (a.closest("#cs")) history.replaceState({ cs: 1 }, "", href);
       else history.pushState({ cs: 1 }, "", href);
       route();
