@@ -1,18 +1,17 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 
-import { Background } from "@/components/Background";
-import { Clock } from "@/components/Clock";
-import { Nav } from "@/components/Nav";
 import { site } from "@/content/site";
-import { getSiteUrl } from "@/lib/site-url";
+import { getSiteUrl, shareImage } from "@/lib/site-url";
 
 import "./globals.css";
 
-const display = Space_Grotesk({
+/** Archivo with its width axis: display type is set extended (wdth 125). */
+const display = Archivo({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-space-grotesk",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -24,67 +23,64 @@ const sans = Inter({
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  style: ["normal", "italic"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${site.seo.title} · ${site.role}`,
-    template: `%s · ${site.name}`,
+    default: site.seo.title,
+    template: `%s — ${site.name}`,
   },
   description: site.seo.description,
-  keywords: site.seo.keywords,
-  authors: [{ name: site.name }],
+  applicationName: site.name,
+  authors: [{ name: site.name, url: getSiteUrl() }],
   creator: site.name,
-  alternates: { canonical: "/" },
+  keywords: site.seo.keywords,
   openGraph: {
-    type: "website",
-    url: "/",
+    type: "profile",
+    firstName: site.firstName,
+    lastName: site.lastName,
     siteName: site.name,
     title: site.seo.title,
-    description: site.seo.description,
+    description: site.seo.shareDescription,
+    url: "/",
     locale: "en_US",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: site.seo.title,
-    description: site.seo.description,
+    description: site.seo.shareDescription,
+    images: [shareImage],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
-  colorScheme: "dark",
+  themeColor: "#f1f0ea",
 };
 
-/** Marks the document as JS-enabled before paint so reveal animations can hide content safely. */
-const jsFlagScript = `document.documentElement.classList.add('js')`;
+/**
+ * Runs before first paint. Marks the page as JS-enabled (entrance animations
+ * only hide content when this class is present) and picks the ocean's time of
+ * day from the visitor's clock, so night visitors never see a flash of the day
+ * palette. `?tod=dawn|day|dusk|night` previews a time of day. If the home page
+ * runtime never starts, the `js` class comes off again so nothing stays hidden.
+ */
+const prePaint = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('tod'),h=new Date().getHours(),t=['dawn','day','dusk','night'].indexOf(q)>-1?q:h<5||h>=21?'night':h<8?'dawn':h<17?'day':'dusk';d.classList.add('js');d.setAttribute('data-tod',t);d.setAttribute('data-theme',t==='night'?'night':'day');if(location.pathname==='/')setTimeout(function(){if(!d.hasAttribute('data-run'))d.classList.remove('js')},8000)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
+        <script dangerouslySetInnerHTML={{ __html: prePaint }} />
       </head>
-      <body className="min-h-dvh">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-bg"
-        >
-          Skip to content
-        </a>
-        <Background />
-        <Nav />
+      <body>
         {children}
-        <Clock />
+        <Analytics />
       </body>
     </html>
   );

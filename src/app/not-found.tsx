@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { ArrowLink } from "@/components/ArrowLink";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: site.notFound.title,
   robots: { index: false },
 };
 
 export default function NotFound() {
+  const { notFound } = site;
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      className="mx-auto flex min-h-dvh max-w-6xl flex-col justify-center px-5 outline-none md:px-8"
-    >
-      <p className="meta mb-6">
-        <span className="text-accent">Error 404</span> · Page not found
+    <main className="nf" id="top">
+      <p className="m">
+        <span style={{ color: "var(--color-accent)" }}>{notFound.code}</span>
       </p>
-      <h1 className="font-display text-[clamp(3rem,10vw,7rem)] font-bold leading-[0.95] tracking-[-0.03em] text-fg">
-        Nothing here<span className="text-accent">.</span>
+      <h1>
+        {notFound.heading}
+        <b>.</b>
       </h1>
-      <p className="mt-6 max-w-md text-lg text-muted">
-        The page you were looking for doesn&apos;t exist or has moved.
-      </p>
-      <div className="mt-10">
-        <ArrowLink href="/">Back to home</ArrowLink>
-      </div>
+      <p className="d">{notFound.body}</p>
+      <Link className="btn f" href="/">
+        {notFound.home}
+      </Link>
     </main>
   );
 }

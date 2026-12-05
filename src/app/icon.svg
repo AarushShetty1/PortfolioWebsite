@@ -1,8 +1,1 @@
-<!-- Placeholder favicon: replace with your own mark (keep the file name icon.svg). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0b0d"/>
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
-        font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700"
-        fill="#ecebe6" letter-spacing="-1">AS</text>
-  <circle cx="50" cy="44" r="3.5" fill="#f0b35a"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#05080a"/><path d="M10 38c6-7 11-7 17 0s11 7 17 0 9-6 10-5" fill="none" stroke="#2cc3c0" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="20" r="5" fill="#f1f0ea"/></svg>
