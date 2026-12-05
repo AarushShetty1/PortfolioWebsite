@@ -46,7 +46,7 @@ export type CaseBlock =
   | { kind: "steps"; items: { step: string; title: string; body: string }[] }
   | { kind: "cards"; items: { title: string; body: string }[] };
 
-export type StudySection = "projects" | "experience";
+export type StudySection = "projects" | "experience" | "research";
 
 export type CaseStudy = {
   /** Where it lives: projects open at /projects/<slug>, roles at /experience/<slug>. */
@@ -353,6 +353,206 @@ const experienceStudies: CaseStudy[] = [
   },
 ];
 
+// ── Research write-ups: the longer version of each UT Austin project ─────────
+
+const researchStudies: CaseStudy[] = [
+  {
+    section: "research",
+    slug: "antibody-pipeline",
+    code: "R.02",
+    title: "A safety-first antibody design pipeline",
+    lede: "At UT Austin's Oden Institute, I'm building a multi-stage pipeline that redesigns antibody sequences for stronger binding while catching the moment a machine learning model starts to make things up. Four models score every candidate, and a change is kept only when they agree.",
+    meta: [
+      { label: "Role", value: "Student researcher" },
+      { label: "Where", value: "UT Austin · Oden Institute" },
+      { label: "Mentor", value: "Prof. Chandrajit Bajaj" },
+      { label: "Stack", value: "Python · Boltz-2 · Chai-1 · PIRATE" },
+    ],
+    links: [],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            kind: "text",
+            text: "An antibody grabs its target mostly through six short loops called CDRs, and one of them, CDR-H3, does most of the work. If you let a model optimize a sequence for binding on its own, it learns to game its own score: it reports a great number for a sequence that would never fold or bind in a real cell. That failure, a hallucination, is the thing the pipeline is built to catch.",
+          },
+        ],
+      },
+      {
+        heading: "Four models, four jobs",
+        blocks: [
+          {
+            kind: "text",
+            text: "No single model can be trusted to judge its own design, so each candidate passes through four, each with a narrow job and an honest blind spot.",
+          },
+          {
+            kind: "cards",
+            items: [
+              { title: "Boltz-2 · binding", body: "Reads the sequence and predicts how well it binds. Fast, good for ranking. It says nothing about whether the antibody actually folds." },
+              { title: "Chai-1 · structure", body: "Turns the sequence into a predicted 3D shape, with the CDR loops as the part that matters most. Its own confidence can read high and still be wrong." },
+              { title: "PIRATE · reliability", body: "An independent critic of Chai's structure. It flags global error, shaky per-residue regions and shapes that look disordered, with no known answer to check against." },
+              { title: "PhysicsValidator · realism", body: "Checks the chemistry and geometry: exposed hydrophobic patches, odd charge clusters, floppy loops, strange cysteines. It drops candidates that break basic biophysics." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The loop",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              { step: "01", title: "Propose", body: "Mutate a CDR loop or suggest a new candidate sequence." },
+              { step: "02", title: "Score", body: "Run all four models on it: binding, structure, reliability and physics." },
+              { step: "03", title: "Check", body: "Compare the scores against the hallucination flags below." },
+              { step: "04", title: "Keep or drop", body: "Accept the change only when binding holds, physics does not get worse, and no flag fires." },
+            ],
+          },
+          {
+            kind: "equation",
+            lines: [
+              "B(S)      binding score        (Boltz-2)",
+              "X = f(S)  predicted structure  (Chai-1)",
+              "Q(X)      reliability          (PIRATE)",
+              "P(S, X)   physics score        (validator)",
+              "",
+              "keep S  ⇔  B holds  ∧  P not worse  ∧  no flag",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Catching a hallucination",
+        blocks: [
+          {
+            kind: "cards",
+            items: [
+              { title: "Over-optimism", body: "The binding score is high while the physics score is low: a candidate the model loves and chemistry rejects." },
+              { title: "Disagreement", body: "The binding model and the physics checks rank the same candidates in different orders, so one of them is off." },
+              { title: "Degrading path", body: "Each optimization step raises the model's number while the physics plausibility quietly gets worse. The classic reward hack." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The honest part",
+        blocks: [
+          {
+            kind: "text",
+            text: "Every score here is a prediction, not a measurement. The physics checks use fast proxies, not a full molecular simulation, so they can reject a rare but real shape. The flag thresholds have to be tuned so the pipeline stays cautious without throwing away good, unusual candidates. Holding those trade-offs in view is most of the work, and most of what I've learned doing it.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    section: "research",
+    slug: "circrna-junction",
+    code: "R.03",
+    title: "Opening the junction in circular RNA",
+    lede: "A circular RNA has no ends, so the ribosome can't scan in from a cap. It enters at an internal site, the IRES, whose fold does the recruiting. I'm working on a way to redesign the first few codons of the protein so the ribosome can start cleanly without disturbing that fold.",
+    meta: [
+      { label: "Role", value: "Student researcher" },
+      { label: "Where", value: "UT Austin" },
+      { label: "Methods", value: "Differentiable RNA folding · Python" },
+      { label: "Focus", value: "The IRES–CDS junction" },
+    ],
+    links: [],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            kind: "text",
+            text: "Because a circular RNA has no free ends, there is no cap for the ribosome to scan from. It enters instead at an IRES, a folded stretch of RNA that pulls the ribosome in directly. Right after the IRES comes the coding sequence. If the first few codons of that coding sequence fold back and pair onto the end of the IRES, they block the entrance.",
+          },
+          {
+            kind: "text",
+            text: "So the junction carries two demands that pull against each other: the IRES has to keep its shape, and the start of the protein has to stay open. The project is about satisfying both.",
+          },
+        ],
+      },
+      {
+        heading: "The one thing I can change",
+        blocks: [
+          {
+            kind: "text",
+            text: "I can't change the protein, but I can change how it's spelled. Several codons code for the same amino acid, and swapping between these synonyms changes how the RNA folds without touching a single amino acid. Only the first eight or so codons after the IRES sit close enough to matter, so that short leader is the whole design space.",
+          },
+        ],
+      },
+      {
+        heading: "A soft version of the choice",
+        blocks: [
+          {
+            kind: "text",
+            text: "A hard codon pick can't be improved with gradients. Instead each position holds a blend over its synonymous codons, a point on a probability simplex, which is smooth and differentiable. Because the blend only ever mixes synonyms, the amino acid is preserved for free.",
+          },
+          {
+            kind: "equation",
+            lines: [
+              "q_i  ∈  Δ^(c_i − 1)        a blend over the c_i codons at position i",
+              "q    ∈  Δ^(c_1 − 1) × … × Δ^(c_k − 1)",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The objective",
+        blocks: [
+          {
+            kind: "text",
+            text: "The score I minimize has three parts: unstick the junction, keep the codons natural, and leave the IRES fold alone.",
+          },
+          {
+            kind: "equation",
+            lines: ["U(q) = F(q) + α₁·(1 − CAI(q)) + α₂·‖P_IRES(q) − P_IRES(wild-type)‖²"],
+          },
+          {
+            kind: "cards",
+            items: [
+              { title: "Unstick the junction — F", body: "Adds up the base-pairing between the IRES tail and the start of the protein. Driving it down opens the entrance." },
+              { title: "Keep codons natural — CAI", body: "The codon adaptation index keeps the leader using codons the host cell actually likes to read." },
+              { title: "Leave the IRES alone", body: "Penalizes any drift of the IRES's own fold away from the natural one, measured against its wild-type pairing." },
+            ],
+          },
+          {
+            kind: "text",
+            text: "The closest existing tool, LinearDesign, minimizes the whole sequence's folding energy. That would pull the junction shut, the opposite of what I want. My objective swaps that global term for a local one aimed right at the junction.",
+          },
+        ],
+      },
+      {
+        heading: "Where the numbers come from",
+        blocks: [
+          {
+            kind: "text",
+            text: "The base-pairing probabilities come from McCaskill's partition-function algorithm under the measured Turner-2004 energy model. A 2024 method makes that calculation differentiable by letting each position hold a distribution over bases, so I get an exact gradient in one backward pass at the same cost as the forward one.",
+          },
+          {
+            kind: "equation",
+            lines: ["P_ij(q) = Z_in(i,j) · Z_out(i,j) / Z          O(L³) time"],
+          },
+          {
+            kind: "text",
+            text: "One honest limit: the model assumes no pseudoknots, so any knotted IRES–CDS contact is invisible to it. The openness it reports is secondary-structure openness, nothing richer.",
+          },
+        ],
+      },
+      {
+        heading: "Checking it against real RNA",
+        blocks: [
+          {
+            kind: "text",
+            text: "Everything above is a prediction. The eventual test is wet-lab chemistry: SHAPE-MaP and DMS-MaPseq both tag the bases that are unpaired and reachable, and DMS works inside living cells. Neither one measures base-pairing directly, and both carry their own biases, but a designed leader that the model calls open and the chemistry calls shut is a warning sign worth taking seriously.",
+          },
+        ],
+      },
+    ],
+  },
+];
+
 // ── Everything else ─────────────────────────────────────────────────────────
 
 const paper = {
@@ -551,14 +751,29 @@ export const site = {
       place: "UT Austin · Oden Institute",
       title: "Machine learning for antibody optimization",
       summary:
-        "At the Oden Institute for Computational Engineering and Sciences, I work on machine learning methods that suggest changes to antibody sequences to make them work better.",
+        "At the Oden Institute, I work on a pipeline that redesigns antibody sequences for stronger binding while catching the point where a model starts to make things up. Four models score every candidate and have to agree before a change is kept.",
       meta: [
         { label: "Mentor", value: "Prof. Chandrajit Bajaj" },
         { label: "Status", value: "In progress" },
-        { label: "Methods", value: "Machine learning · Python" },
+        { label: "Methods", value: "Boltz-2 · Chai-1 · PIRATE · Python" },
       ],
-      pending: "Write-up coming",
+      caseStudy: { label: "In depth →", slug: "antibody-pipeline" },
       figure: { label: "Illustrative sequence grid", caption: "Fig. R2 — Candidate positions", note: "Illustrative" },
+    },
+    circrna: {
+      code: "R.03",
+      status: "Ongoing",
+      place: "UT Austin",
+      title: "Junction design for circular RNA",
+      summary:
+        "Circular RNA has no ends, so the ribosome enters at an internal site called an IRES. I'm working on a differentiable method that redesigns the first few codons of the protein so it starts cleanly without disturbing the fold that recruits the ribosome.",
+      meta: [
+        { label: "Methods", value: "Differentiable RNA folding · Python" },
+        { label: "Status", value: "In progress" },
+        { label: "Focus", value: "IRES–CDS junction" },
+      ],
+      caseStudy: { label: "In depth →", slug: "circrna-junction" },
+      figure: { label: "Base-pairing probability grid", caption: "Fig. R3 — IRES tail × CDS start", note: "The corner we open" },
     },
   },
 
@@ -597,10 +812,12 @@ export const site = {
 
   caseStudies,
   experienceStudies,
+  researchStudies,
   /** Labels for the long write-ups, by the section they belong to. */
   caseStudy: {
     projects: { kicker: "Case study", back: "← Back to projects", next: "Next case study" },
     experience: { kicker: "In depth", back: "← Back to experience", next: "Next role" },
+    research: { kicker: "In depth", back: "← Back to research", next: "Next write-up" },
   } satisfies Record<StudySection, { kicker: string; back: string; next: string }>,
 
   // ── Experience ────────────────────────────────────────────────────────────

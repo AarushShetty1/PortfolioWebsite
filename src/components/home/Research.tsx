@@ -52,9 +52,49 @@ function SequenceFigure() {
   );
 }
 
+/** Fig. R3: a deterministic base-pairing grid; the IRES-tail x CDS-head corner is the part we minimize. */
+function JunctionFigure() {
+  const { figure } = site.research.circrna;
+  const N = 9;
+  const cell = 30;
+  const gap = 3;
+  const pad = 2;
+  const size = N * cell + (N - 1) * gap + pad * 2;
+  const rects = [];
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const band = Math.exp(-(((r + c - (N - 1)) ** 2) / 5));
+      const hot = r >= N - 3 && c < 3;
+      rects.push({ r, c, hot, op: hot ? Math.max(0.55, 0.12 + 0.6 * band) : 0.1 + 0.6 * band });
+    }
+  }
+  return (
+    <div className="fig rv" style={vars({ "--d": ".1s" })}>
+      <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={figure.label} style={{ width: "100%" }}>
+        {rects.map(({ r, c, hot, op }) => (
+          <rect
+            key={`${r}-${c}`}
+            x={pad + c * (cell + gap)}
+            y={pad + r * (cell + gap)}
+            width={cell}
+            height={cell}
+            rx="2"
+            fill={hot ? "#0a8f96" : "var(--color-ink)"}
+            opacity={op.toFixed(2)}
+          />
+        ))}
+      </svg>
+      <div className="ft m mut">
+        <span>{figure.caption}</span>
+        <span>{figure.note}</span>
+      </div>
+    </div>
+  );
+}
+
 export function Research() {
   const { research } = site;
-  const { paper, antibodies } = research;
+  const { paper, antibodies, circrna } = research;
   const { cite } = paper;
   return (
     <section className="s" id="research">
@@ -128,12 +168,33 @@ export function Research() {
           </p>
           <MetaList items={antibodies.meta} />
           <div className="lk rv" style={vars({ "--d": ".2s" })}>
-            <span className="btn" style={{ opacity: 0.6 }}>
-              {antibodies.pending}
-            </span>
+            <Link className="btn f" href={studyHref({ section: "research", slug: antibodies.caseStudy.slug })} data-case={antibodies.caseStudy.slug}>
+              {antibodies.caseStudy.label}
+            </Link>
           </div>
         </div>
         <SequenceFigure />
+      </article>
+
+      <article className="rs" data-io="">
+        <div>
+          <div className="k m">
+            <span className="tag f">{circrna.code}</span>
+            <span className="tag">{circrna.status}</span>
+            <span className="mut">{circrna.place}</span>
+          </div>
+          <h3 className="rv">{circrna.title}</h3>
+          <p className="d rv" style={vars({ "--d": ".08s" })}>
+            {circrna.summary}
+          </p>
+          <MetaList items={circrna.meta} />
+          <div className="lk rv" style={vars({ "--d": ".2s" })}>
+            <Link className="btn f" href={studyHref({ section: "research", slug: circrna.caseStudy.slug })} data-case={circrna.caseStudy.slug}>
+              {circrna.caseStudy.label}
+            </Link>
+          </div>
+        </div>
+        <JunctionFigure />
       </article>
     </section>
   );

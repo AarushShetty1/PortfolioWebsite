@@ -93,11 +93,12 @@ export function CaseStudyArticle({ study, next, hidden }: { study: CaseStudy; ne
 
 const studies: Record<StudySection, CaseStudy[]> = {
   projects: site.caseStudies,
+  research: site.researchStudies,
   experience: site.experienceStudies,
 };
 
-/** Every write-up on the site, projects first. */
-export const allStudies = [...studies.projects, ...studies.experience];
+/** Every write-up on the site. */
+export const allStudies = [...studies.projects, ...studies.research, ...studies.experience];
 
 export const studyHref = (study: Pick<CaseStudy, "section" | "slug">) => `/${study.section}/${study.slug}`;
 
